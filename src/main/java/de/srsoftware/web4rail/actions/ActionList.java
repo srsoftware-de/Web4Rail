@@ -105,6 +105,15 @@ public class ActionList extends Action implements Iterable<Action>{
 		return speed;
 	}
 
+	/**
+	 * The action in the parent list that this list is attached to. For normal
+	 * nested lists this is the list itself; the else list of a conditional
+	 * action is attached to its owning conditional action instead.
+	 */
+	protected Action getAnchorAction() {
+		return this;
+	}
+
 	@Override
 	public Iterator<Action> iterator() {
 		return actions.iterator();
@@ -188,7 +197,7 @@ public class ActionList extends Action implements Iterable<Action>{
 		if (actions.firstElement() == action && parent() instanceof ActionList) {
 			ActionList parentList = (ActionList) parent();
 			for (int i=0; i<parentList.actions.size(); i++) {
-				if (parentList.actions.get(i) == this) {
+				if (parentList.actions.get(i) == getAnchorAction()) {
 					actions.remove(0);
 					parentList.actions.insertElementAt(action, i);
 					action.parent(parentList);

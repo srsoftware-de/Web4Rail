@@ -25,7 +25,12 @@ public class ConditionalAction extends ActionList {
 	public ConditionalAction(BaseClass parent) {
 		super(parent);
 		conditions.parent(this);
-		elseActions = new ActionList(parent);
+		elseActions = new ActionList(parent) {
+			@Override
+			protected Action getAnchorAction() {
+				return ConditionalAction.this;
+			}
+		};
 	}
 
 	public boolean equals(ConditionalAction other) {
