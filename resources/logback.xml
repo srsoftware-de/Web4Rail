@@ -25,11 +25,11 @@
 		</encoder>
 	</appender>
 
-	<root level="DEBUG">
+	<root level="WARN">
 		<appender-ref ref="FILE" />
 		<appender-ref ref="STDOUT" />
 	</root>
 	
-	<logger name="de.srsoftware.web4rail" level="DEBUG" />
+	<logger name="de.srsoftware.web4rail" level="WARN" />
 
 </configuration>
